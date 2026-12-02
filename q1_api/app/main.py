@@ -5,8 +5,12 @@ Organize application modules within this package. The repository README
 defines fixed paths and names in section 2.
 """
 from fastapi import FastAPI
+from app.routers import batches, cases
 
 app = FastAPI(title="Securities Account Identity Verification")
+
+app.include_router(batches.router)
+app.include_router(cases.router)
 
 
 @app.get("/api/health")
